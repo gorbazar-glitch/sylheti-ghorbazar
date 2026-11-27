@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b45">
+<title>সিলেটি ঘরবাজার | প্রাকৃতিক পণ্য</title>
+<style>
+:root{--green:#176b45;--deep:#104b32;--mint:#eaf6ee;--cream:#fffaf0;--ink:#183329;--muted:#66776e;--orange:#ed9b35}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:var(--ink);background:#fbfdfb}
+header{background:linear-gradient(120deg,var(--deep),#238354);color:white;padding:18px max(18px,calc((100% - 1120px)/2))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-size:1.45rem;font-weight:800}.brand small{display:block;font-size:.78rem;font-weight:400;opacity:.85}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-size:.93rem}
+.hero{max-width:1120px;margin:auto;padding:42px 20px 30px;display:grid;grid-template-columns:1.3fr .7fr;gap:22px;align-items:center}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.18;margin:0 0 14px}.hero p{font-size:1.05rem;line-height:1.8;max-width:650px;color:#e6f4e9}
+.hero-art{background:var(--mint);border-radius:28px;padding:28px;text-align:center;font-size:5.2rem;box-shadow:0 12px 35px #0d43221c}.hero-art span{display:block;font-size:1rem;color:var(--deep);font-weight:700}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:750;cursor:pointer;background:var(--orange);color:#2c2417}.btn.green{background:var(--green);color:white}.btn.light{background:white;color:var(--green)}
+main{max-width:1120px;margin:auto;padding:8px 20px 55px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:22px 0}.section-head h2{margin:0;font-size:1.7rem}.section-head p{margin:5px 0 0;color:var(--muted)}
+.categories{display:flex;gap:9px;overflow:auto;padding:5px 0 16px}.chip{white-space:nowrap;border:1px solid #d8e7dc;border-radius:999px;padding:9px 15px;background:white;cursor:pointer;color:var(--green)}.chip.active{background:var(--green);color:white}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.product{background:white;border:1px solid #e6eee8;border-radius:18px;overflow:hidden;box-shadow:0 5px 18px #143b1c0a}.pic{height:145px;background:var(--mint);display:grid;place-items:center;font-size:4rem}.details{padding:14px}.details h3{margin:0 0 5px;font-size:1.05rem}.details p{margin:0 0 12px;color:var(--muted);font-size:.87rem;min-height:38px}.buy{display:flex;justify-content:space-between;align-items:center;gap:8px}.price{font-weight:800;color:var(--deep)}.add{border:0;background:var(--green);color:white;border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:700}
+.info{margin-top:30px;background:var(--cream);border:1px solid #f2e6c9;border-radius:18px;padding:18px;line-height:1.75}.cartbar{position:sticky;bottom:12px;margin:25px auto 0;background:var(--deep);color:white;border-radius:16px;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 8px 25px #092b1c40}
+.modal{display:none;position:fixed;inset:0;background:#071b12a8;z-index:5;padding:16px;overflow:auto}.modal.show{display:grid;place-items:center}.panel{background:white;border-radius:20px;padding:22px;width:min(100%,560px);max-height:92vh;overflow:auto}.panel h2{margin-top:0}.close{float:right;border:0;background:#edf4ef;border-radius:50%;width:34px;height:34px;cursor:pointer}
+input,textarea{width:100%;padding:12px;border:1px solid #d5e2d9;border-radius:10px;margin:6px 0 13px;font:inherit}label{font-weight:700;font-size:.92rem}.line{display:flex;justify-content:space-between;border-bottom:1px solid #edf1ed;padding:9px 0}.qty button{border:0;background:#eaf4ed;border-radius:7px;padding:4px 9px;cursor:pointer}
+footer{text-align:center;padding:25px;color:var(--muted);background:#f0f6f1;font-size:.9rem}
+.notice{font-size:.87rem;color:#74521d;background:#fff5df;padding:12px;border-radius:10px;margin:12px 0}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-art{display:none}}
+@media(max-width:520px){nav{display:none}.grid{gap:10px}.pic{height:112px;font-size:3.2rem}.details{padding:11px}.buy{align-items:flex-start;flex-direction:column}.add{width:100%}.cartbar{bottom:6px}.hero{padding-top:30px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">🌿 সিলেটি ঘরবাজার<small>প্রকৃতির স্বাদ, ঘরের দোরগোড়ায়</small></div><nav><a href="#products">পণ্য</a><a href="#about">আমাদের কথা</a><a href="#contact">যোগাযোগ</a></nav><button class="btn light" onclick="openCart()">🛒 কার্ট <b id="count">0</b></button></div></header>
+<section class="hero"><div><h1>সিলেটের খাঁটি স্বাদ<br>এখন আপনার ঘরে</h1><p>সিলেটি চা, সাতকরা, জারা লেবু, কচু ও নানা প্রাকৃতিক পণ্য—সহজে অর্ডার করুন। পছন্দের পণ্য কার্টে যোগ করে WhatsApp-এ অর্ডার পাঠিয়ে দিন।</p><a href="#products"><button class="btn">পণ্য দেখুন ↓</button></a></div><div class="hero-art">🍋 🍃 ☕<span>বিশ্বস্ত পণ্য • সহজ অর্ডার • ঘরে ডেলিভারি</span></div></section>
+<main>
+<div class="section-head"><div><h2 id="products">আমাদের পণ্য</h2><p>পছন্দের পণ্য বেছে কার্টে যোগ করুন</p></div></div>
+<div class="categories" id="categories"></div><div class="grid" id="productGrid"></div>
+<div class="info" id="about"><b>🌱 আমাদের কথা</b><br>সিলেটের পরিচিত প্রাকৃতিক ও ঘরোয়া পণ্য সহজে সবার কাছে পৌঁছে দেওয়াই আমাদের লক্ষ্য। প্রতিটি পণ্যের দাম, পরিমাণ ও ডেলিভারি চার্জ অর্ডার নিশ্চিত করার আগে জানিয়ে দেওয়া হবে।</div>
+<div class="info" id="contact"><b>📦 অর্ডার ও ডেলিভারি</b><br>পণ্য কার্টে যোগ করুন, নাম-ঠিকানা-ফোন নম্বর দিন, এরপর WhatsApp-এ অর্ডার পাঠান। দোকান থেকে অর্ডার নিশ্চিত করে যোগাযোগ করা হবে।</div>
+<div class="notice">⚠️ ওষুধ বিক্রির জন্য প্রয়োজনীয় লাইসেন্স ও আইনগত অনুমতি যাচাই না করে এই সাইটে ওষুধের তালিকা বা অর্ডার চালু করা হয়নি। জরুরি ওষুধের জন্য লাইসেন্সধারী ফার্মেসি বা চিকিৎসকের সঙ্গে যোগাযোগ করুন।</div>
+<div class="cartbar"><div>🛒 <b id="cartSummary">আপনার কার্ট খালি</b></div><button class="btn" onclick="openCart()">অর্ডার করুন</button></div>
+</main>
+<footer>© <span id="year"></span> সিলেটি ঘরবাজার · সর্বস্বত্ব সংরক্ষিত</footer>
+<div class="modal" id="modal"><div class="panel"><button class="close" onclick="closeCart()">✕</button><h2>আপনার অর্ডার</h2><div id="cartItems"></div><div class="line"><b>মোট</b><b id="total">৳০</b></div><p style="color:#65766c;font-size:.85rem">ডেলিভারি চার্জ ফোনে/WhatsApp-এ নিশ্চিত করা হবে।</p><h3>ডেলিভারির তথ্য</h3><form id="orderForm"><label>আপনার নাম</label><input id="customer" required placeholder="নাম লিখুন"><label>মোবাইল নম্বর</label><input id="phone" required inputmode="tel" placeholder="01XXXXXXXXX"><label>সম্পূর্ণ ঠিকানা</label><textarea id="address" required rows="3" placeholder="এলাকা, উপজেলা/থানা, জেলা"></textarea><label>অতিরিক্ত নির্দেশনা (ঐচ্ছিক)</label><textarea id="note" rows="2" placeholder="যেমন: বিকেলে ডেলিভারি"></textarea><button class="btn green" style="width:100%" type="submit">WhatsApp-এ অর্ডার পাঠান</button></form><p class="notice">WhatsApp অর্ডার চালু করতে নিচের script-এ দোকানের WhatsApp নম্বর বসাতে হবে।</p></div></div>
+<script>
+const WHATSAPP_NUMBER = "8801891472142"; // এখানে দোকানের WhatsApp নম্বর দিন, যেমন 88017XXXXXXXX
+const products=[
+{id:1,name:"সিলেটি চা",cat:"চা ও পানীয়",price:250,unit:"২৫০ গ্রাম",emoji:"☕",desc:"সিলেটের চায়ের স্বাদ"},
+{id:2,name:"সাতকরা",cat:"ফল ও প্রাকৃতিক",price:180,unit:"প্রতি কেজি",emoji:"🍈",desc:"সিলেটের পরিচিত সুগন্ধি ফল"},
+{id:3,name:"জারা লেবু",cat:"ফল ও প্রাকৃতিক",price:80,unit:"প্রতি পিস",emoji:"🍋",desc:"টক-মিষ্টি স্বাদের লেবু"},
+{id:4,name:"কচু",cat:"শাকসবজি",price:60,unit:"প্রতি কেজি",emoji:"🥔",desc:"তাজা মৌসুমি কচু"},
+{id:5,name:"কচুর লতি",cat:"শাকসবজি",price:70,unit:"প্রতি আঁটি",emoji:"🌿",desc:"রান্নার জন্য তাজা লতি"},
+{id:6,name:"দেশি মধু",cat:"প্রাকৃতিক খাবার",price:450,unit:"৫০০ গ্রাম",emoji:"🍯",desc:"প্রাকৃতিক মধু"},
+{id:7,name:"শুকনা মরিচ",cat:"মসলা",price:160,unit:"২৫০ গ্রাম",emoji:"🌶️",desc:"ঘরোয়া রান্নার মসলা"},
+{id:8,name:"দেশি আদা",cat:"শাকসবজি",price:120,unit:"প্রতি কেজি",emoji:"🫚",desc:"তাজা আদা"}
+];
+let cart={};let active="সব পণ্য";
+const money=n=>"৳"+n.toLocaleString("bn-BD");
+function renderCats(){let cats=["সব পণ্য",...new Set(products.map(p=>p.cat))];document.getElementById("categories").innerHTML=cats.map(c=>`<button class="chip ${active===c?'active':''}" onclick="filter('${c}')">${c}</button>`).join("")}
+function renderProducts(){let list=active==="সব পণ্য"?products:products.filter(p=>p.cat===active);document.getElementById("productGrid").innerHTML=list.map(p=>`<article class="product"><div class="pic">${p.emoji}</div><div class="details"><h3>${p.name}</h3><p>${p.desc} · ${p.unit}</p><div class="buy"><span class="price">${money(p.price)}</span><button class="add" onclick="add(${p.id})">+ কার্টে যোগ</button></div></div></article>`).join("")}
+function filter(c){active=c;renderCats();renderProducts()}
+function add(id){cart[id]=(cart[id]||0)+1;updateCart()}
+function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updateCart();openCart()}
+function total(){return products.reduce((s,p)=>s+p.price*(cart[p.id]||0),0)}
+function updateCart(){let n=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById("count").textContent=n.toLocaleString("bn-BD");document.getElementById("cartSummary").textContent=n?`${n.toLocaleString("bn-BD")}টি পণ্য · ${money(total())}`:"আপনার কার্ট খালি"}
+function openCart(){document.getElementById("modal").classList.add("show");let rows=products.filter(p=>cart[p.id]).map(p=>`<div class="line"><div><b>${p.name}</b><br><small>${money(p.price)} × ${cart[p.id]}</small></div><div class="qty"><button type="button" onclick="change(${p.id},-1)">−</button> ${cart[p.id]} <button type="button" onclick="change(${p.id},1)">+</button></div></div>`).join("");document.getElementById("cartItems").innerHTML=rows||"<p>কার্টে এখনো কোনো পণ্য যোগ করা হয়নি।</p>";document.getElementById("total").textContent=money(total())}
+function closeCart(){document.getElementById("modal").classList.remove("show")}
+document.getElementById("orderForm").addEventListener("submit",e=>{e.preventDefault();if(!Object.keys(cart).length){alert("আগে পণ্য কার্টে যোগ করুন");return}if(WHATSAPP_NUMBER.includes("X")){alert("সাইটের কোডে দোকানের WhatsApp নম্বর বসিয়ে নিন।");return}let lines=products.filter(p=>cart[p.id]).map(p=>`${p.name} (${p.unit}) × ${cart[p.id]} = ${money(p.price*cart[p.id])}`);let msg=`নতুন অর্ডার - সিলেটি ঘরবাজার%0A%0A${lines.join("%0A")}%0A%0Aমোট: ${money(total())}%0Aনাম: ${document.getElementById("customer").value}%0Aফোন: ${document.getElementById("phone").value}%0Aঠিকানা: ${document.getElementById("address").value}%0Aনির্দেশনা: ${document.getElementById("note").value}`;window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`,"_blank")});
+document.getElementById("year").textContent=new Date().getFullYear();renderCats();renderProducts();updateCart();
+</script>
+</body></html>
