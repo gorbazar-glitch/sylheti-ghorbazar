@@ -43,14 +43,13 @@ footer{text-align:center;padding:25px;color:var(--muted);background:#f0f6f1;font
 <script>
 const WHATSAPP_NUMBER = "8801891472142"; // এখানে দোকানের WhatsApp নম্বর দিন, যেমন 88017XXXXXXXX
 const products=[
-{id:1,name:"সিলেটি চা",cat:"চা ও পানীয়",price:250,unit:"২৫০ গ্রাম",emoji:"☕",desc:"সিলেটের চায়ের স্বাদ"},
-{id:2,name:"সাতকরা",cat:"ফল ও প্রাকৃতিক",price:180,unit:"প্রতি কেজি",emoji:"🍈",desc:"সিলেটের পরিচিত সুগন্ধি ফল"},
-{id:3,name:"জারা লেবু",cat:"ফল ও প্রাকৃতিক",price:80,unit:"প্রতি পিস",emoji:"🍋",desc:"টক-মিষ্টি স্বাদের লেবু"},
-{id:4,name:"কচু",cat:"শাকসবজি",price:60,unit:"প্রতি কেজি",emoji:"🥔",desc:"তাজা মৌসুমি কচু"},
-{id:5,name:"কচুর লতি",cat:"শাকসবজি",price:70,unit:"প্রতি আঁটি",emoji:"🌿",desc:"রান্নার জন্য তাজা লতি"},
-{id:6,name:"দেশি মধু",cat:"প্রাকৃতিক খাবার",price:450,unit:"৫০০ গ্রাম",emoji:"🍯",desc:"প্রাকৃতিক মধু"},
-{id:7,name:"শুকনা মরিচ",cat:"মসলা",price:160,unit:"২৫০ গ্রাম",emoji:"🌶️",desc:"ঘরোয়া রান্নার মসলা"},
-{id:8,name:"দেশি আদা",cat:"শাকসবজি",price:120,unit:"প্রতি কেজি",emoji:"🫚",desc:"তাজা আদা"}
+{id:1,name:"সিলেটি চা",cat:"চা ও পানীয়",price:240,unit:"২৫০ গ্রাম",emoji:"☕",desc:"সিলেটের চায়ের স্বাদ"},
+{id:2,name:"সাতকরা",cat:"ফল ও প্রাকৃতিক",price:90,unit:"প্রতি পিস ",emoji:"🍈",desc:"সিলেটের পরিচিত সুগন্ধি ফল"},
+{id:3,name:"জারা লেবু",cat:"ফল ও প্রাকৃতিক",price:280,unit:"প্রতি পিস, ১ কেজির কাছাকাছি",emoji:"🍋",desc:"টক-মিষ্টি স্বাদের লেবু"},
+{id:4,name:"কচু",cat:"শাকসবজি",price:120,unit:"প্রতি কেজি",emoji:"🥔",desc:"তাজা মৌসুমি কচু"},
+{id:4,name:"অর্গানিক হেয়ার ওয়েল",cat:"মাথার তেল",price:960,unit:"২৫০ গ্রামি",emoji:"🥔",desc:"অর্গানিক তেল চুল পড়া কমায় , চুল মজবুত করে"},
+{id:5,name:"কচুর লতি",cat:"শাকসবজি",price:220,unit:"প্রতি আঁটি",emoji:"🌿",desc:"রান্নার জন্য তাজা লতি"},
+{id:8,name:"দেশি কচুর লতি মুকি",cat:"শাকসবজি",price:170,unit:"প্রতি কেজি",emoji:"🫚",desc:"রান্নার জন্য তাজা লতাপাতার মুকি"}
 ];
 let cart={};let active="সব পণ্য";
 const money=n=>"৳"+n.toLocaleString("bn-BD");
